@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: agentic-rag-qdrant
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+      chat:
+        options:
+          model: gpt-4o-mini
+
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: Agentic-Rag
+        initialize-schema: true
+
+      springdoc:
+        swagger-ui:
+          path: /swagger-ui.html
+        api-docs:
+          path: /api-docs
+
+server:
+  port: 8081
